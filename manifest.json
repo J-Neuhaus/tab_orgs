@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Organizer",
+  "version": "1.0",
+  "description": "Organize, deduplicate, group, and manage your browser tabs.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "tabGroups"
+  ],
+  "icons": {
+    "128": "icon.png"
+  }
+}

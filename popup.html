@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      width: 320px;
+      background-color: #f9fafb;
+      color: #333;
+    }
+
+    #tabs-list {
+      margin-bottom: 16px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    #tabs-list label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 0.2s ease-in-out;
+    }
+
+    #tabs-list label:hover {
+      background-color: #e4f0ff;
+    }
+
+    #tabs-list input[type="checkbox"] {
+      margin: 0;
+      cursor: pointer;
+      /* checkbox on the right */
+      order: 2;
+    }
+
+    #tabs-list span {
+      order: 1;
+      padding-right: 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-grow: 1;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      margin: 10px 0;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      background-color: #1a73e8;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      padding: 10px;
+      width: 100%;
+      border: none;
+      border-radius: 6px;
+      margin: 6px 0;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #155ab6;
+    }
+
+    .groups-list {
+      background: #fff;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 20px;
+      max-height: 160px;
+      overflow-y: auto;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .groups-list h4 {
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #1a73e8;
+    }
+
+    .groups-list div {
+      margin-bottom: 8px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .groups-list button {
+      width: auto;
+      padding: 6px 14px;
+      font-size: 13px;
+      background-color: #e85151;
+      border-radius: 5px;
+      border: none;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    .groups-list button:hover {
+      background-color: #b93737;
+    }
+
+    #status {
+      min-height: 20px;
+      margin-top: 10px;
+      font-style: italic;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div id="tabs-list">
+    Loading tabs...
+  </div>
+
+  <input type="text" id="group-name-input" placeholder="Group name" />
+  <select id="group-color">
+    <option value="blue">Blue</option>
+    <option value="red">Red</option>
+    <option value="green">Green</option>
+    <option value="yellow">Yellow</option>
+    <option value="orange">Orange</option>
+    <option value="pink">Pink</option>
+    <option value="purple">Purple</option>
+    <option value="cyan">Cyan</option>
+    <option value="grey">Grey</option>
+  </select>
+
+  <button id="group-tabs-btn">Create Tab Group from Selection</button>
+  <button id="close-duplicates">Close Duplicates</button>
+  <button id="save-session">Save Session</button>
+  <button id="restore-session">Restore Session</button>
+
+  <div id="groups-list" class="groups-list"></div>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
